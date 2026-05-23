@@ -1,0 +1,185 @@
+:root {
+    --blue: #00A0B6;
+    --green: #81BD00;
+    --gray: #FAFAFA;
+    --gray-semi-dark: #C3C3C3;
+    --gray-dark: #34414B;
+    --black:  #000000;
+
+    --primary: var(--green);
+    --primary-light: color-mix(in oklch, var(--primary), white 80%);
+    --primary-semi-dark: color-mix(in oklch, var(--primary), black 10%);
+    --secondary: var(--blue);
+    --dark: var(--gray-dark);
+    --light: var(--gray);
+
+    --font-family-primary: 'Open Sans', Arial, sans-serif;
+
+    --type-scale: 1.125;
+
+    --text-m: 1rem;
+    --text-l: calc(var(--text-m) * var(--type-scale));
+    --h1: clamp(1.75rem, 1.214rem + 1.429vw, 2.5rem);
+    --h2: calc(var(--h1) / var(--type-scale));
+
+    --btn-inline-padding: 1.25em;
+    --btn-block-padding: 0.5em;
+}
+
+body { font-family: var(--font-family-primary); }
+
+main { flex: 1; }
+
+h1 {
+  font-size: var(--h1);
+}
+
+h2 { font-weight: 600; text-wrap: balance; font-size: var(--h2);}
+
+.break-word {
+    word-wrap: break-word
+}
+
+.bg-dark { background-color: var(--dark) !important; }
+
+.bg-primary { background-color: var(--primary) !important; }
+
+.bg-light { background-color: var(--light) !important; }
+
+.text-primary { color: var(--primary) !important; }
+
+a.text-primary:hover {
+    color: var(--primary-semi-dark) !important;
+}
+
+.btn {
+    padding: var(--btn-block-padding) var(--btn-inline-padding);
+    color: var(--white);
+    font-size: 0.9375rem;
+}
+
+.btn:hover {
+    color: var(--white);
+}
+
+.btn.primary,
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--primary-semi-dark);
+    border-color: var(--primary-semi-dark);
+}
+
+.btn.site-header_button {
+    background-color: var(--black);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 5%;
+    border-radius: 0px;
+}
+
+.site-header {
+    background-color: var(--color-bg-default);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.site-header:has(nav) {
+    @media (max-width: 480px) {
+        & path.wordmark {
+            display: none !important;
+        }
+
+        & .site-logo {
+            width: 200px;
+            overflow: hidden;
+        }
+
+        & svg {
+            width: min(180px, 350%);
+        }
+    }
+}
+
+.site-logo {
+    @media (max-width: 350px) {
+    width: 50%;
+    }
+
+    & svg {
+        width: 100%;
+    }
+}
+
+.divider {
+    height: 5px;
+}
+
+.navbar {
+    padding-inline: 0px;
+}
+
+nav .nav-link {
+    color: var(--black);
+}
+
+nav .name {
+    @media (max-width: 600px) {
+        display: flex;
+    }
+}
+
+@media (min-width: 768px) {
+    .navbar .dropdown:hover .dropdown-menu {
+        display: block;
+        margin-top: 0;
+    }
+}
+
+.nav-tabs {
+    border-color: var(--gray-semi-dark);
+}
+
+.nav-tabs .nav-link {
+    color: var(--primary);
+    padding-inline: 2em;
+    border-color: var(--gray-semi-dark);
+}
+
+.nav-tabs .nav-link.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.form-control.is-valid {
+    border-color: var(--primary);
+    background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M22%2011.08V12a10%2010%200%201%201-5.93-9.14%22%20stroke%3D%22%2382bc00%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%204%2012%2014.01l-3-3%22%20stroke%3D%22%2382bc00%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+    background-size: 1.25rem 1.25rem;
+    background-color: var(--primary-light);
+}
+
+.otp-form input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    max-width: 3.75rem;
+    aspect-ratio: 1;
+    padding: 0;
+    text-align: center;
+    font-size: clamp(1rem, 5vw, 1.5rem);
+    font-weight: 600;
+    margin: 0 0.25rem;
+    border: 1px solid #ced4da;
+    border-radius: .25rem;
+    background-color: #fff;
+    color: #495057;
+}
+
+select.form-control:has(option[disabled][selected]) {
+    color: var(--gray-semi-dark) !important;
+}
